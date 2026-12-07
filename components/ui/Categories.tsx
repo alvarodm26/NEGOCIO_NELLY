@@ -10,10 +10,10 @@ import {
 import { categories } from "@/data/categories";
 
 const categoryImages = [
-  "/images/noel.png",
-  "/images/duende.png",
-  "/images/adornito.png",
-  "/images/oso.png",
+  "/images/reno1_3.jpeg",
+  "/images/duende1_4.jpeg",
+  "/images/gnomoa1_6.jpeg",
+  "/images/tiara1.jpeg",
 ];
 
 /* ============================================================
