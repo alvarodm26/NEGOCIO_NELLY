@@ -19,7 +19,7 @@ const reviews = [
     id: 2,
     name: "Marco Durand",
     location: "Arequipa, Perú",
-    image: "/images/perfil.jpg",
+    image: "/images/perfil1.jpg",
     productImage: "/images/duendeb1_3.jpeg",
     text: "Muy buena atención y los productos llegaron en perfecto estado. Los detalles artesanales hacen que todo se vea mucho más especial.",
     product: "Elfo Navideño",
