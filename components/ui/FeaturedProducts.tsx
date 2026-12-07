@@ -171,7 +171,8 @@ export default function FeaturedProducts() {
         aria-labelledby="featured-title"
         className="relative isolate overflow-hidden bg-[#F6F0E5] px-6 py-16 text-[#171714] sm:px-8 sm:py-20 lg:px-10 lg:py-24"
       >
-        {/* Fondo estático: sin blur ni animación */}
+        {/* FONDO ESTÁTICO */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-30"
@@ -184,7 +185,8 @@ export default function FeaturedProducts() {
         <div className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(122,38,49,0.10),transparent_70%)]" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          {/* ENCABEZADO: entra una sola vez */}
+          {/* ENCABEZADO (texto animado igual que las demás secciones) */}
+
           <motion.header
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -192,16 +194,27 @@ export default function FeaturedProducts() {
             transition={{ duration: 0.9, ease: EASE }}
             className="mx-auto mb-12 max-w-3xl text-center"
           >
-            <p className="mb-5 text-lg font-bold uppercase tracking-[0.28em] text-[#7A2631] sm:text-xl lg:text-2xl">
-              ✦ Favoritos de Navidad ✦
-            </p>
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <p className="mb-5 text-lg font-bold uppercase tracking-[0.28em] text-[#7A2631] sm:text-xl lg:text-2xl">
+                ✦ Favoritos de Navidad ✦
+              </p>
+            </motion.div>
 
             <h2
               id="featured-title"
               className="text-4xl font-medium leading-[0.95] tracking-[-0.05em] sm:text-5xl lg:text-6xl"
             >
               Lo que hace especial{" "}
-              <span className="text-[#7A2631]">esta Navidad.</span>
+              <motion.span
+                className="inline-block text-[#7A2631]"
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                esta Navidad.
+              </motion.span>
             </h2>
 
             <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-[#171714]/60 sm:text-base">
@@ -217,6 +230,7 @@ export default function FeaturedProducts() {
           </motion.header>
 
           {/* TARJETAS: aparecen en cascada una sola vez */}
+
           <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((product, index) => (
               <ProductCard
@@ -235,6 +249,7 @@ export default function FeaturedProducts() {
       </section>
 
       {/* BARRA FLOTANTE DE SELECCIÓN */}
+
       <AnimatePresence>
         {selectedCount > 0 && !selectionOpen && !formOpen && (
           <motion.div
@@ -267,6 +282,7 @@ export default function FeaturedProducts() {
       </AnimatePresence>
 
       {/* PANEL LATERAL DE SELECCIÓN */}
+
       <AnimatePresence>
         {selectionOpen && (
           <>
@@ -413,6 +429,7 @@ export default function FeaturedProducts() {
       </AnimatePresence>
 
       {/* FORMULARIO DE SOLICITUD */}
+
       <AnimatePresence>
         {formOpen && (
           <motion.div
