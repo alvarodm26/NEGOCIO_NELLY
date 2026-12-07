@@ -49,6 +49,24 @@ const reviews = [
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const stars = [
+  { left: "7%", top: "10%", size: 18 },
+  { left: "24%", top: "80%", size: 14 },
+  { left: "43%", top: "8%", size: 16 },
+  { left: "63%", top: "88%", size: 17 },
+  { left: "82%", top: "10%", size: 15 },
+  { left: "93%", top: "76%", size: 13 },
+];
+
+const lights = [
+  { left: "4%", top: "20%", size: 6 },
+  { left: "20%", top: "12%", size: 5 },
+  { left: "39%", top: "22%", size: 6 },
+  { left: "57%", top: "11%", size: 5 },
+  { left: "76%", top: "18%", size: 6 },
+  { left: "94%", top: "28%", size: 5 },
+];
+
 const imageVariants = {
   enter: (d: number) => ({ opacity: 0, x: d * 30 }),
   center: { opacity: 1, x: 0 },
@@ -95,55 +113,112 @@ export default function Reviews() {
   return (
     <section
       id="reseñas"
-      className="relative isolate overflow-hidden bg-[#12352B] px-6 py-14 text-[#F6F0E5] sm:px-8 sm:py-16 lg:px-10 lg:py-20"
+      className="relative isolate overflow-hidden bg-[#F6F0E5] px-6 py-14 text-[#171714] sm:px-8 sm:py-16 lg:px-10 lg:py-20"
     >
-      {/* Fondo estático: sin blur ni animación */}
-      <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(31,90,71,0.45),transparent_70%)]" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(8,21,16,0.8),transparent_70%)]" />
+      {/* FONDO ESTÁTICO (mismo diseño que las secciones verdes, en crema) */}
+
+      <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(18,53,43,0.14),transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(122,38,49,0.12),transparent_70%)]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(200,164,93,0.12),transparent_70%)]" />
+
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.2]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.3]"
         style={{
           backgroundImage: "radial-gradient(circle, #C8A45D 1px, transparent 1.5px)",
           backgroundSize: "38px 38px",
         }}
       />
 
+      {stars.map((s, i) => (
+        <div
+          key={`star-${i}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute z-0 text-[#C8A45D] opacity-50"
+          style={{ left: s.left, top: s.top }}
+        >
+          <Star size={s.size} strokeWidth={1.3} fill="currentColor" />
+        </div>
+      ))}
+
+      {lights.map((l, i) => (
+        <div
+          key={`light-${i}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute z-0 rounded-full bg-[#C8A45D]"
+          style={{
+            left: l.left,
+            top: l.top,
+            width: l.size,
+            height: l.size,
+            boxShadow: "0 0 14px 4px rgba(200,164,93,0.30)",
+          }}
+        />
+      ))}
+
       <div className="relative z-10 mx-auto max-w-5xl">
-        {/* ENCABEZADO: entra una sola vez */}
+        {/* ENCABEZADO (texto animado igual que EditorialBanner) */}
+
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: EASE }}
           className="mx-auto mb-9 max-w-3xl text-center"
         >
-          <p className="mb-5 text-lg font-bold uppercase tracking-[0.28em] text-[#C8A45D] sm:text-xl lg:text-2xl">
-            ✦ Experiencias reales ✦
-          </p>
+          <motion.div
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <p className="mb-5 text-lg font-bold uppercase tracking-[0.28em] text-[#7A2631] sm:text-xl lg:text-2xl">
+              ✦ Experiencias reales ✦
+            </p>
+          </motion.div>
 
-          <h2 className="text-4xl font-medium leading-[0.95] tracking-[-0.05em] text-[#F6F0E5] sm:text-5xl lg:text-6xl">
+          <h2 className="text-4xl font-medium leading-[0.95] tracking-[-0.05em] text-[#171714] sm:text-5xl lg:text-6xl">
             La Navidad también se recuerda{" "}
-            <span className="relative inline-block text-[#C8A45D]">
-              por los detalles.
-              <span className="absolute -bottom-2 left-1/2 h-[3px] w-[78%] -translate-x-1/2 rounded-full bg-[#C8A45D]" />
+            <span className="relative inline-block">
+              <motion.span
+                className="inline-block text-[#7A2631]"
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                por los detalles.
+              </motion.span>
+
+              <motion.span
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.65, duration: 0.8, ease: EASE }}
+                className="absolute -bottom-2 left-1/2 h-[3px] w-[78%] -translate-x-1/2 origin-center rounded-full bg-[#C8A45D] shadow-[0_0_10px_rgba(200,164,93,0.55)]"
+              />
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-[#F6F0E5]/65 sm:text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.35, duration: 0.7 }}
+            className="mx-auto mt-6 max-w-xl text-sm leading-6 text-[#171714]/60 sm:text-base"
+          >
             Historias de personas que encontraron ese detalle especial para hacer su Navidad diferente.
-          </p>
+          </motion.p>
         </motion.div>
 
-        {/* RESEÑA PRINCIPAL: entra una sola vez */}
+        {/* RESEÑA PRINCIPAL */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="mx-auto max-w-4xl overflow-hidden rounded-[1.5rem] border border-[#C8A45D]/25 bg-[#081510] shadow-[0_18px_50px_rgba(0,0,0,0.22)]"
+          className="mx-auto max-w-4xl overflow-hidden rounded-[1.5rem] border border-[#12352B]/10 bg-white shadow-[0_18px_50px_rgba(23,23,20,0.08)]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[40%_60%]">
             {/* IMAGEN */}
+
             <div className="relative h-[200px] overflow-hidden bg-[#081510] sm:h-[230px] lg:h-auto lg:min-h-[300px]">
               <AnimatePresence initial={false} mode="popLayout" custom={direction}>
                 <motion.img
@@ -164,21 +239,23 @@ export default function Reviews() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#081510]/80 via-[#081510]/10 to-transparent" />
 
-              <span className="absolute bottom-4 left-4 rounded-full border border-[#C8A45D]/30 bg-[#081510]/90 px-3 py-1.5 text-[11px] text-[#F6F0E5]">
+              <span className="absolute bottom-4 left-4 rounded-full bg-[#081510]/90 px-3 py-1.5 text-[11px] text-[#F6F0E5]">
                 {review.product}
               </span>
             </div>
 
             {/* INFORMACIÓN */}
+
             <div className="relative flex flex-col justify-between p-6 sm:p-7 lg:p-8">
               <Quote
                 size={64}
                 strokeWidth={0.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute right-5 top-4 text-[#C8A45D]/15"
+                className="pointer-events-none absolute right-5 top-4 text-[#C8A45D]/20"
               />
 
               {/* PERFIL */}
+
               <div className="relative mb-5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#C8A45D]/40 bg-[#7A2631]">
@@ -191,8 +268,8 @@ export default function Reviews() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-sm font-medium text-[#F6F0E5]">{review.name}</h3>
-                    <p className="mt-0.5 text-xs text-[#F6F0E5]/50">{review.location}</p>
+                    <h3 className="text-sm font-medium text-[#171714]">{review.name}</h3>
+                    <p className="mt-0.5 text-xs text-[#171714]/50">{review.location}</p>
                   </div>
                 </div>
 
@@ -204,6 +281,7 @@ export default function Reviews() {
               </div>
 
               {/* TEXTO */}
+
               <div className="min-h-[170px] flex-1 sm:min-h-[150px]">
                 <AnimatePresence mode="wait" initial={false} custom={direction}>
                   <motion.div
@@ -215,18 +293,18 @@ export default function Reviews() {
                     exit="exit"
                     transition={{ duration: 0.3, ease: EASE }}
                   >
-                    <p className="max-w-xl text-base leading-7 tracking-[-0.01em] text-[#F6F0E5] sm:text-lg">
+                    <p className="max-w-xl text-base leading-7 tracking-[-0.01em] text-[#171714] sm:text-lg">
                       “{review.text}”
                     </p>
 
-                    <div className="mt-5 flex flex-col gap-2 border-t border-[#F6F0E5]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-5 flex flex-col gap-2 border-t border-[#171714]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#C8A45D]">
+                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#7A2631]">
                           {review.product}
                         </p>
-                        <p className="mt-1 text-xs text-[#F6F0E5]/45">{review.date}</p>
+                        <p className="mt-1 text-xs text-[#171714]/45">{review.date}</p>
                       </div>
-                      <span className="w-fit rounded-full border border-[#F6F0E5]/15 bg-[#F6F0E5]/5 px-3 py-1.5 text-[11px] text-[#F6F0E5]/60">
+                      <span className="w-fit rounded-full border border-[#12352B]/10 bg-[#12352B]/[0.03] px-3 py-1.5 text-[11px] text-[#171714]/55">
                         Compra verificada
                       </span>
                     </div>
@@ -235,7 +313,8 @@ export default function Reviews() {
               </div>
 
               {/* CONTROLES */}
-              <div className="mt-5 flex items-center justify-between border-t border-[#F6F0E5]/10 pt-4">
+
+              <div className="mt-5 flex items-center justify-between border-t border-[#171714]/10 pt-4">
                 <div className="flex items-center gap-1.5">
                   {reviews.map((r, index) => (
                     <button
@@ -247,7 +326,7 @@ export default function Reviews() {
                     >
                       <span
                         className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                          index === active ? "w-7 bg-[#C8A45D]" : "w-1.5 bg-[#F6F0E5]/25"
+                          index === active ? "w-7 bg-[#C8A45D]" : "w-1.5 bg-[#12352B]/20"
                         }`}
                       />
                     </button>
@@ -259,7 +338,7 @@ export default function Reviews() {
                     type="button"
                     onClick={prev}
                     aria-label="Reseña anterior"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F6F0E5]/20 text-[#F6F0E5] transition-colors hover:border-[#C8A45D]/60 hover:text-[#C8A45D]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#12352B]/15 text-[#12352B] transition-colors hover:border-[#C8A45D]/60 hover:text-[#7A2631]"
                   >
                     <ArrowLeft size={15} aria-hidden="true" />
                   </button>
@@ -267,7 +346,7 @@ export default function Reviews() {
                     type="button"
                     onClick={next}
                     aria-label="Siguiente reseña"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F6F0E5]/20 text-[#F6F0E5] transition-colors hover:border-[#C8A45D]/60 hover:text-[#C8A45D]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#12352B]/15 text-[#12352B] transition-colors hover:border-[#C8A45D]/60 hover:text-[#7A2631]"
                   >
                     <ArrowRight size={15} aria-hidden="true" />
                   </button>
@@ -278,6 +357,7 @@ export default function Reviews() {
         </motion.div>
 
         {/* MINI RESEÑAS */}
+
         <div className="mx-auto mt-4 grid max-w-4xl grid-cols-3 gap-3">
           {reviews.slice(0, 3).map((r, index) => (
             <button
@@ -287,8 +367,8 @@ export default function Reviews() {
               aria-pressed={active === index}
               className={`rounded-xl border p-2.5 text-left transition-colors ${
                 active === index
-                  ? "border-[#C8A45D]/60 bg-[#081510]"
-                  : "border-[#F6F0E5]/10 bg-[#081510]/60 hover:border-[#C8A45D]/30"
+                  ? "border-[#C8A45D]/60 bg-white shadow-sm"
+                  : "border-[#12352B]/10 bg-white/60 hover:border-[#C8A45D]/30"
               }`}
             >
               <div className="flex items-center gap-2.5">
@@ -296,7 +376,7 @@ export default function Reviews() {
                   <img src={r.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-medium text-[#F6F0E5]">{r.name}</p>
+                  <p className="truncate text-xs font-medium text-[#171714]">{r.name}</p>
                   <div className="mt-0.5 flex gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} size={8} fill="currentColor" className="text-[#C8A45D]" />
