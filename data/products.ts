@@ -37,12 +37,12 @@ export const products: Product[] = [
       "Una pieza protagonista para crear un ambiente navideño especial.",
     price: 95,
 
-    image: "/images/gnomoa1_1.jpeg",
+    image: "/images/gnomoa1_2.jpeg",
 
     images: [
-      "/images/gnomoa1_1.jpeg",
       "/images/gnomoa1_2.jpeg",
       "/images/gnomoa1_3.jpeg",
+      "/images/gnomoa1_4.jpeg",
     ],
 
     featured: true,
