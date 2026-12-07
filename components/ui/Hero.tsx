@@ -278,7 +278,7 @@ export default function Hero() {
               sm:leading-7
             "
           >
-            Adornos, personajes y detalles especiales
+            Adornosssssssssssssssssss, personajes y detalles especiales
             para crear espacios llenos de magia,
             calidez y ese espíritu que solo aparece
             una vez al año.
