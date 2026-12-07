@@ -37,12 +37,12 @@ export const products: Product[] = [
       "Una pieza protagonista para crear un ambiente navideño especial.",
     price: 95,
 
-    image: "/images/adornos2.jpg",
+    image: "/images/gnomoa1_1.jpeg",
 
     images: [
-      "/images/adornos2.jpg",
-      "/images/adornos3.jpg",
-      "/images/adornos4.jpg",
+      "/images/gnomoa1_1.jpeg",
+      "/images/gnomoa1_2.jpeg",
+      "/images/gnomoa1_3.jpeg",
     ],
 
     featured: true,
@@ -56,12 +56,12 @@ export const products: Product[] = [
       "Un detalle cálido para complementar la decoración de Navidad.",
     price: 79,
 
-    image: "/images/adornos2.jpg",
+    image: "/images/reno1_1.jpeg",
 
     images: [
-      "/images/adornos2.jpg",
-      "/images/adornos3.jpg",
-      "/images/adornos4.jpg",
+      "/images/reno1_1.jpeg",
+      "/images/reno1_2.jpeg",
+      "/images/reno1_3.jpeg",
     ],
 
     featured: true,
