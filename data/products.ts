@@ -18,12 +18,12 @@ export const products: Product[] = [
       "Personaje decorativo ideal para darle personalidad a tus espacios.",
     price: 89,
 
-    image: "/images/adornos2.jpg",
+    image: "/images/duende1_1.jpeg",
 
     images: [
-      "/images/adornos2.jpg",
-      "/images/adornos3.jpg",
-      "/images/adornos4.jpg",
+      "/images/duende1_1.jpeg",
+      "/images/duende1_2.jpeg",
+      "/images/duende1_3.jpeg",
     ],
 
     featured: true,
